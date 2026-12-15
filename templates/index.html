@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c14">
+  <title>Downly — YouTube Downloader</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">D</span>
+        <span>downly</span>
+        <span class="version">4.0</span>
+      </a>
+
+      <span class="local-label">
+        <span class="live-dot"></span>
+        LOCAL DOWNLOADER
+      </span>
+    </header>
+
+    <main>
+
+      <!-- HERO -->
+      <section class="hero">
+        <span class="eyebrow">YOUR MEDIA, YOUR DEVICE</span>
+        <h1>Save what you <span>love.</span></h1>
+        <p class="hero-copy">
+          Download YouTube videos and audio in a few clicks.
+        </p>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section class="dashboard-section">
+
+        <div class="section-heading dashboard-heading">
+          <div>
+            <h2>Your dashboard</h2>
+            <p>A quick overview of your library</p>
+          </div>
+
+          <span class="dashboard-live">
+            <span class="live-dot"></span>
+            LIVE
+          </span>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <article class="stat-card">
+            <div class="stat-icon">↓</div>
+            <p>Total downloads</p>
+            <h3 id="statTotal">—</h3>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon">▣</div>
+            <p>Storage used</p>
+            <h3 id="statStorage">—</h3>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon">▶</div>
+            <p>MP4 videos</p>
+            <h3 id="statMP4">—</h3>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon">♫</div>
+            <p>MP3 audio</p>
+            <h3 id="statMP3">—</h3>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- DOWNLOAD CARD -->
+      <section class="download-card panel">
+
+        <div class="card-heading">
+          <div>
+            <span class="step-label">01 / DOWNLOAD</span>
+            <h2>Start a download</h2>
+          </div>
+
+          <span class="heading-icon">↧</span>
+        </div>
+
+        <label class="field-label" for="urlInput">
+          YouTube URL
+        </label>
+
+        <div class="url-row">
+          <input
+            id="urlInput"
+            type="url"
+            placeholder="Paste a YouTube video link here..."
+            autocomplete="off"
+          >
+
+          <button
+            id="previewBtn"
+            class="button button-secondary"
+            type="button"
+          >
+            Preview
+          </button>
+        </div>
+
+        <!-- VIDEO PREVIEW -->
+        <div id="previewCard" class="preview-card hidden">
+
+          <img id="thumbnail" src="" alt="Video thumbnail">
+
+          <div class="preview-info">
+            <span class="preview-kicker">VIDEO PREVIEW</span>
+
+            <h3 id="videoTitle"></h3>
+
+            <p id="videoChannel"></p>
+
+            <span id="durationBadge" class="duration-badge"></span>
+          </div>
+
+        </div>
+
+        <!-- FORMAT AND QUALITY -->
+        <div class="options-grid">
+
+          <div>
+            <label class="field-label" for="format">
+              Format
+            </label>
+
+            <select id="format">
+              <option value="mp4">MP4 — Video</option>
+              <option value="mp3">MP3 — Audio</option>
+            </select>
+          </div>
+
+          <div id="qualityWrap">
+            <label class="field-label" for="quality">
+              Video quality
+            </label>
+
+            <select id="quality">
+              <option value="best">Best available</option>
+              <option value="1080">1080p</option>
+              <option value="720">720p</option>
+              <option value="480">480p</option>
+              <option value="360">360p</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- DOWNLOAD BUTTON -->
+        <button
+          id="downloadBtn"
+          class="button button-primary button-wide"
+          type="button"
+        >
+          <span>↓</span>
+          Download now
+        </button>
+
+        <p id="message" class="message" role="status"></p>
+
+        <!-- PROGRESS -->
+        <div id="progressSection" class="progress-section hidden">
+
+          <div class="progress-top">
+            <div>
+              <span class="step-label">DOWNLOAD STATUS</span>
+              <h3 id="status">Preparing your download…</h3>
+            </div>
+
+            <strong id="percent">0%</strong>
+          </div>
+
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+
+          <div class="progress-bottom">
+            <span id="downloadDetails">
+              Waiting for server…
+            </span>
+
+            <button
+              id="cancelBtn"
+              class="text-button danger"
+              type="button"
+            >
+              Cancel
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- HISTORY -->
+      <section class="history-section">
+
+        <div class="section-heading">
+
+          <div>
+            <span class="step-label">YOUR LIBRARY</span>
+            <h2>Download history</h2>
+
+            <p>
+              <span id="historyCount">0</span>
+              saved items
+            </p>
+          </div>
+
+          <button
+            id="refreshHistory"
+            class="button button-secondary button-small"
+            type="button"
+          >
+            ↻ Refresh
+          </button>
+
+        </div>
+
+        <!-- HISTORY SEARCH AND FILTER -->
+        <div class="history-toolbar">
+
+          <input
+            id="historySearch"
+            type="search"
+            placeholder="Search downloads…"
+          >
+
+          <select id="historyFilter" aria-label="Filter by format">
+            <option value="all">All formats</option>
+            <option value="MP4">MP4 videos</option>
+            <option value="MP3">MP3 audio</option>
+          </select>
+
+          <button
+            id="clearHistory"
+            class="text-button danger"
+            type="button"
+          >
+            Clear history
+          </button>
+
+        </div>
+
+        <!-- HISTORY ITEMS -->
+        <div id="historyList" class="history-list">
+
+          <div class="empty-state">
+            <span class="empty-icon">◷</span>
+            <p>Loading your downloads…</p>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="footer-brand">downly<span>.</span></span>
+      <span>Personal local media utility</span>
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
